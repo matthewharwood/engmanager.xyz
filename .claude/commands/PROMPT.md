@@ -45,7 +45,7 @@ When a user requests a prompt, you must:
 - **Explicit, specific instructions**: Unambiguous language telling Claude exactly what to do
 - **Sequential steps**: Numbered lists for clarity
 - File output instructions using relative paths: `./filename` or `./subfolder/filename`
-- Reference to reading CLAUDE.md for project conventions
+- Reference to reading AGENTS.md for project conventions
 - Explicit success criteria within `<success_criteria>` or `<verification>` tags
 
 ### Conditionally Include:

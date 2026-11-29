@@ -290,25 +290,12 @@ When `PORT` is set in the environment (without `systemfd`), the server binds
 
 ## Project layout
 
-```
-engmanager.xyz/
-├── Cargo.toml             # workspace + shared deps
-├── Justfile               # dev-loop entry points (just dev / just check)
-├── rust-toolchain.toml    # pins nightly required by eng-markup
-├── scripts/               # cloudflare bootstrap + cache purge
-└── website/
-    ├── Cargo.toml         # binary crate
-    ├── assets/            # embedded into binary via rust-embed
-    │   ├── styles.css
-    │   ├── favicon.svg
-    │   ├── fonts/
-    │   └── scripts/
-    └── src/
-        ├── main.rs        # router, asset handler, server bootstrap
-        └── pages/
-            ├── homepage.rs
-            └── articles.rs
-```
+- `website/articles/` holds blog posts. Register new posts in `website/src/content.rs`.
+- `website/src/pages/` and `website/src/components/` hold page and component markup.
+- `website/css/src/` and `website/js/src/` hold authored styles and scripts. Cargo compiles them during the build.
+- `website/assets/` holds the fonts, images, models, and other files served by the site. `website/compat/` holds exact assets still referenced by cached pages.
+- `scripts/` holds media rebuild tools, release checks, and JavaScript tests. `website/tests/` holds Rust integration and browser tests.
+- `_docs/` holds runbooks, test fixtures, and asset source material. `Justfile` defines the local development commands.
 
 ## Deployment (Render.com)
 
