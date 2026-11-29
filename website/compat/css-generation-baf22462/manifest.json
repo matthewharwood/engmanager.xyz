@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source_commit": "e86daad7c5488e117724abae5bbf135fddb26049",
+  "source_tree": "211cb8f9d80230781f3a1a3c9088d5841d3789f4",
+  "source_binary_sha256": "ca0a6c19948da0dc2d8f8a56ea736cca295bb9002076251bb6cbc757b83785df",
+  "css_generation": "baf22462273b4065ef5b6014f4eb1edda76fd385c9f8f811293d75f918840137",
+  "compiled_css_manifest_sha256": "cc848f54769a9cadbabf2a4f5998bfacefb6b96797443712d8b8ef2cd2a3494f",
+  "purpose": "Preserve the four assets superseded by the revised Two Hexhavens release. Each body matched the frozen rebuild, the Render origin, and the public host.",
+  "assets": [
+    {
+      "path": "/assets/css/journey.137342ba.css",
+      "file": "assets/css/journey.137342ba.css",
+      "sha256": "137342bac021af0991966cad87ce553ef6fd10ecee1e2009af7224b0c189497e",
+      "bytes": 9682,
+      "content_type": "text/css"
+    },
+    {
+      "path": "/assets/css/shop.8831c659.css",
+      "file": "assets/css/shop.8831c659.css",
+      "sha256": "8831c659ab7fa4595d66bad1c6a589ae573fe16ed61a0a98813650631afd604b",
+      "bytes": 22965,
+      "content_type": "text/css"
+    },
+    {
+      "path": "/assets/js/nav-router.0caf2417.js",
+      "file": "assets/js/nav-router.0caf2417.js",
+      "sha256": "0caf2417a9f147f4a87b53ea84ed8b762d8d437bceb2284beb89173f7fc3918c",
+      "bytes": 27327,
+      "content_type": "text/javascript"
+    },
+    {
+      "path": "/assets/js/shop.df42c8e6.js",
+      "file": "assets/js/shop.df42c8e6.js",
+      "sha256": "df42c8e644e2fe9275cfa1b51b9dc2146d2901da49b9d7745c7d2082c5644cdf",
+      "bytes": 44424,
+      "content_type": "text/javascript"
+    }
+  ]
+}

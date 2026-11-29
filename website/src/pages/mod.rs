@@ -262,6 +262,30 @@ mod share_card_tests {
         );
     }
 
+    #[tokio::test]
+    async fn revised_share_cards_keep_previous_content_addressed_previews() {
+        use axum::{body::to_bytes, extract::Path, http::StatusCode};
+
+        let previous = "og/article-two-hexhavens.61c6f55b.jpg";
+        let current = article_share_card("two-hexhavens");
+        assert_ne!(
+            crate::asset_url(&format!("og/{current}.jpg")),
+            format!("/assets/{previous}")
+        );
+
+        let response = crate::assets::asset_handler(Path(previous.to_owned())).await;
+        assert_eq!(response.status(), StatusCode::OK);
+        let bytes = to_bytes(response.into_body(), 100_000).await.unwrap();
+        assert_eq!(
+            bytes.as_ref(),
+            include_bytes!("../../assets/og/article-two-hexhavens.61c6f55b.jpg")
+        );
+
+        let unknown = "og/article-two-hexhavens.00000000.jpg";
+        let response = crate::assets::asset_handler(Path(unknown.to_owned())).await;
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+
     /// Every public article has its own card today. An article added before
     /// the generator is rerun must fall back to the site card rather than
     /// point a scraper at a file that does not exist.

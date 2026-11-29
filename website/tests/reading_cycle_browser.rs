@@ -74,7 +74,30 @@ async function stableGeometry(nodes){
 }
 async function titleFits(width,title){frame.style.width=width+'px';await until(()=>win().innerWidth===width,'article cover width '+width);await fonts();await until(()=>{const h=query('.journey-poster-title-article');return h&&h.style.fontSize&&h.scrollWidth<=h.clientWidth+1&&h.scrollHeight<=h.clientHeight+1;},'full title fits at '+width);const h=query('.journey-poster-title-article');assert(h.textContent===title,'the cover preserves the complete article title at '+width);assert(doc().documentElement.scrollWidth<=width+1,'article cover has no horizontal overflow at '+width);}
 async function nativeKey(node,key){node.focus({preventScroll:true});assert(doc().activeElement===node,'cleanup action receives keyboard focus');window.__journeyKey=key;await until(()=>!window.__journeyKey,'native '+key+' dispatched');}
-async function nativeDrop(node){node.scrollIntoView({block:'center',behavior:'instant'});await new Promise(resolve=>win().requestAnimationFrame(()=>win().requestAnimationFrame(resolve)));const start=node.getBoundingClientRect(),bin=query('.trash-can').getBoundingClientRect(),outer=frame.getBoundingClientRect();assert(start.width>0&&start.height>0&&start.top>=0&&start.bottom<=win().innerHeight,'native drag begins on an onscreen control');window.__journeyGesture={x:outer.left+start.left+start.width/2,y:outer.top+start.top+start.height/2,toX:outer.left+bin.left+bin.width/2,toY:outer.top+bin.top+bin.height/2};await until(()=>!window.__journeyGesture,'native pointer drop dispatched');}
+async function nativeDrop(node){
+  await fonts();
+  node.scrollIntoView({block:'center',behavior:'instant'});
+  const bin=query('.trash-can');
+  // Font and layout changes can move a neighboring chip under the stored
+  // pointer coordinates after a reload. Use settled geometry for the drag.
+  const geometry=await stableGeometry([doc().body,node.parentElement,node,bin]);
+  let pressed=null;
+  const recordPress=event=>{pressed=event.target;};
+  try{
+    const start=node.getBoundingClientRect(),target=bin.getBoundingClientRect(),outer=frame.getBoundingClientRect();
+    assert(start.width>0&&start.height>0&&start.top>=0&&start.bottom<=win().innerHeight,'native drag begins on an onscreen control');
+    const x=start.left+start.width/2,y=start.top+start.height/2;
+    const hit=doc().elementFromPoint(x,y);
+    assert(node.contains(hit),'the drag source is visible to the pointer: '+hit?.outerHTML.slice(0,180));
+    doc().addEventListener('pointerdown',recordPress,{capture:true,once:true});
+    window.__journeyGesture={x:outer.left+x,y:outer.top+y,toX:outer.left+target.left+target.width/2,toY:outer.top+target.top+target.height/2};
+    await until(()=>pressed,'native pointer press reaches the page');
+    assert(node.contains(pressed),'the native drag presses the intended control: '+pressed.outerHTML.slice(0,180));
+  }finally{
+    doc().removeEventListener('pointerdown',recordPress,true);
+    geometry.dispose();
+  }
+}
 try{
   await hard('/');
   const roster=win().__journeyArticles.articles,first=roster[0],second=roster[1],last=roster.at(-1);
