@@ -174,6 +174,10 @@ async fn previous_generation_archives_serve_only_their_exact_provenance_checked_
             include_str!("../compat/css-generation-c65689df/manifest.json"),
             "fd5c8495dd939ca9dcea38de82d677c17a301b8f",
         ),
+        (
+            include_str!("../compat/css-generation-4aef2233/manifest.json"),
+            "64ddd26294ea255deab8a61201bdff0f4ab00fcb",
+        ),
     ];
     let server = TestServer::start(None).await;
     let client = server.client();

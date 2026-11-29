@@ -917,7 +917,7 @@ mod tests {
                 (
                     "/feed",
                     "feed",
-                    Some("/articles/your-gmail-avatar-is-part-of-your-job-search"),
+                    Some("/articles/two-hexhavens"),
                     "<title>ENG MANAGER</title>",
                 ),
                 (

@@ -74,6 +74,12 @@ pub const HEROES: &[HeroSpec] = &[
         poster: r#"<g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M120 75 264 170 120 265m360-190L336 170l144 95M300 75v190" opacity=".7"/><path d="M263 127h74v86h-74z" stroke-width="5"/><path d="M280 152h40m-40 18h40m-40 18h40"/><circle cx="120" cy="75" r="11"/><circle cx="120" cy="265" r="11"/><circle cx="480" cy="75" r="11"/><circle cx="480" cy="265" r="11"/></g>"#,
     },
     HeroSpec {
+        slug: "two-hexhavens",
+        name: "THE REMATCH",
+        description: "Two playing cards above parallel rows of paired game results",
+        poster: r#"<g fill="none" stroke="currentColor"><rect x="176" y="67" width="96" height="126" rx="6" stroke-width="4"/><rect x="328" y="67" width="96" height="126" rx="6" stroke-width="4"/><path d="M200 92h48v59h-48zM352 92h48v59h-48z" stroke-width="2" opacity=".55"/><path d="M211 121l13-13 13 13-13 13zM363 121l13-13 13 13-13 13z" fill="currentColor" stroke="none" opacity=".64"/><path d="M203 170h42m110 0h42M166 221h116m36 0h116M166 239h116m36 0h116M166 257h116m36 0h116" stroke-width="2" stroke-dasharray="7 5"/><path d="M289 130h22m-11-11v22" stroke-width="3" opacity=".5"/></g>"#,
+    },
+    HeroSpec {
         slug: "vibe-coding-a-shop",
         name: "ONE IN FOCUS",
         description: "A product grid gives way to one focused cap and a complete checkout",

@@ -75,6 +75,12 @@ fn lookup_compat_asset(path: &str) -> Option<EmbeddedFile> {
                     "fd5c8495dd939ca9dcea38de82d677c17a301b8f",
                     "86a6e87d11dd23eed061fce58e64ff10f3282e8250ff3b41fe1adc35b7cba7f7",
                 ),
+                (
+                    "css-generation-4aef2233",
+                    include_str!("../compat/css-generation-4aef2233/manifest.json"),
+                    "64ddd26294ea255deab8a61201bdff0f4ab00fcb",
+                    "70c37df9375ded54904b3ad36c1d60b211fdf03a83988518efb082a0610fc980",
+                ),
             ];
             let mut entries: std::collections::BTreeMap<String, CompatEntry> =
                 std::collections::BTreeMap::new();

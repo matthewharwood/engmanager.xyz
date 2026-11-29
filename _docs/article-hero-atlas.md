@@ -22,6 +22,7 @@ Every current article has an abstract field study after its title. The artwork e
 | Talking, not typing | Spoken ideas become discrete shipped artifacts | Harmonic synthesis followed by quantization | Wave to blocks | Dither turns continuous signal into a legible sequence |
 | Casino hypothesis | Near-matches keep a loop alive | Near-absorbing state transition cycle | Three incomplete reels | TV raster; states linger near alignment but have no payout terminal |
 | Execution marketplace | Work competes for a common execution point | Minimum-cost edge selection in a flow network | Inbound streams to a shared order book | Moving packets emphasize the lowest-cost route |
+| Two Hexhavens | Matched games isolate the effect of one card swap | Paired comparison with matched starting conditions | Two cards above parallel result ledgers | Corresponding cells light in sync |
 | Vibe coding a shop | A broad catalog narrows to a purchasable object | FLIP first/last layout interpolation | Product grid to one enlarged cap card | Fine print grid; focus grows while neighboring cells hold position |
 | Your Gmail avatar | Consistent identity connects repeated encounters with one body of work | Normalized discrete cross-correlation | Three overprinted impressions of one slanted, asymmetric signature | Engraved diagonal register; displaced impressions align and the shared mark gains weight |
 

@@ -312,6 +312,16 @@ pub struct Article {
 
 const ARTICLE_LIST: &[Article] = &[
     Article {
+        slug: "two-hexhavens",
+        title: "I Simulated 25,510 Games to Get Back Into Magic",
+        title_alias: None,
+        date: ArticleDate::new(2026, 11, 28),
+        summary: "Two Hexhavens got me back into Magic. I tested a Standard deck in Forge, played it in Arena, and built Cardboard in Rust.",
+        indexed: true,
+        category: Category::Essays,
+        tags: &[Tag::Ai, Tag::Rust, Tag::Blender, Tag::Mcp],
+    },
+    Article {
         slug: "your-gmail-avatar-is-part-of-your-job-search",
         title: "Your Gmail Avatar Is Part of Your Job Search",
         title_alias: None,

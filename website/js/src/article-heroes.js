@@ -4,7 +4,7 @@ var cssClasses = value => value, cssSelector = value => value, cssToken = value 
 // Build-time shader marker; identity keeps direct-source execution readable.
 var glsl = value => value;
 
-// Twelve mechanisms, one renderer. See _docs/article-hero-atlas.md for the
+// One renderer for the article scenes. See _docs/article-hero-atlas.md for the
 // content/algorithm/treatment matrix. None of these are personality scores or
 // live business data; they are deterministic editorial abstractions.
 (() => {
@@ -12,7 +12,7 @@ var glsl = value => value;
         'auteurs', 'autonomous-av-studio', 'big-personality', 'claude-code-lsp',
         'jsx-like-rust-macro', 'mcp-blender-library-3d-print', 'project-foottraffic',
         'talking-not-typing', 'the-casino-hypothesis', 'the-execution-marketplace',
-        'vibe-coding-a-shop', 'your-gmail-avatar-is-part-of-your-job-search',
+        'vibe-coding-a-shop', 'your-gmail-avatar-is-part-of-your-job-search', 'two-hexhavens',
     ];
     const VERTEX = glsl(`#version 300 es
     in vec2 a_position;
@@ -265,6 +265,24 @@ var glsl = value => value;
                 c += stroke(segment(p, corner - vec2(0.026, 0.0), corner + vec2(0.026, 0.0)), 0.0015) * 0.45;
                 c += stroke(segment(p, corner - vec2(0.0, 0.026), corner + vec2(0.0, 0.026)), 0.0015) * 0.45;
             }
+        } else if (u_scene == 12) {
+            // A matched pair is tested under the same starting conditions.
+            // The two result grids advance together like a trial ledger.
+            float column = p.x < 0.0 ? -1.0 : 1.0;
+            vec2 q = p - vec2(column * 0.227, 0.12);
+            float card = box(q, vec2(0.139, 0.182));
+            b = stroke(card, 0.003) + fill(card) * 0.16;
+            c = stroke(box(q - vec2(0.0, 0.027), vec2(0.068, 0.085)), 0.002);
+            c += stroke(segment(q, vec2(-0.06, -0.116), vec2(0.06, -0.116)), 0.002);
+            a = fill(abs(q.x) + abs(q.y - 0.027) - 0.043) * 0.72;
+            vec2 grid = vec2(q.x + 0.168, p.y + 0.265) / vec2(0.042, 0.052);
+            vec2 cell = floor(grid);
+            float inGrid = step(0.0, cell.x) * step(cell.x, 7.0) * step(0.0, cell.y) * step(cell.y, 2.0);
+            float scan = floor(fract(t * 0.09) * 24.0);
+            float lit = 1.0 - step(0.5, abs(cell.x + cell.y * 8.0 - scan));
+            float mark = fill(box((fract(grid) - 0.5) * vec2(0.042, 0.052), vec2(0.009, 0.003)));
+            c += inGrid * mark * 0.44;
+            a += inGrid * mark * lit;
         }
 
         color = mix(color, u_secondary, clamp(b * 0.65, 0.0, 1.0));
@@ -422,7 +440,7 @@ var glsl = value => value;
             // Modern Chrome can enhance it without freezing the handoff.
             if (!extension) return;
             const vertex = shader(gl, gl.VERTEX_SHADER, VERTEX);
-            // Constant selection lets the compiler remove the other eleven
+            // Constant selection lets the compiler remove the other
             // editorial mechanisms instead of compiling one giant branch tree.
             const fragment = shader(gl, gl.FRAGMENT_SHADER,
                 FRAGMENT.replace('uniform int u_scene;', `const int u_scene = ${scene};`));

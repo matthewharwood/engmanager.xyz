@@ -27,7 +27,7 @@ const [source,bundle,style]=await Promise.all([
 ]);
 const specs=[...source.matchAll(/HeroSpec \{\s*slug: "([^"]+)",\s*name: "([^"]+)",\s*description: "([^"]+)",\s*poster: r#"([\s\S]*?)"#,\s*\}/g)]
     .map(([,slug,name,description,poster])=>({slug,name,description,poster}));
-if(specs.length!==12)throw Error(`Expected all12 hero specifications, found${specs.length}`);
+if(specs.length!==13)throw Error(`Expected all 13 hero specifications, found ${specs.length}`);
 const html=`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><style>
 :root{--paper:#181b21;--ink:#d9dce5;--plum:#7aa2fa;--ink-soft:#6480a2;--accent:#7aa2fa;--ctp-mantle:#181b21;--ctp-text:#d9dce5;--ctp-blue:#89b4fa;--ctp-pink:#f5c2e7;background:#181b21;color:#d9dce5;font-family:system-ui}body{margin:0;padding:20px}h1{font:700 18px/1.3 system-ui;overflow-wrap:anywhere}button{display:block;margin:25px auto;font:16px monospace;padding:15px}figure[hidden]{display:none}</style></head><body><h1 id="name"></h1><main id="slot"></main><button id="next">Next scene</button>
 <script>const specs=${JSON.stringify(specs)};let index=0;window.__heroReview={renders:[],disposals:[],errors:[]};window.__engNav={busy:false,onBeforeSwap(fn){this.before=fn},onSwap(fn){this.swap=fn}};

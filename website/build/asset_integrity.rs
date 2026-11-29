@@ -65,7 +65,11 @@ pub fn verify_compatibility_assets(root: &Path, css: &Path, js: &Path) -> Result
 
 pub fn verify_compatibility_archives(root: &Path, css: &Path, js: &Path) -> Result<(), String> {
     let mut historical: BTreeMap<String, String> = BTreeMap::new();
-    for directory in ["css-generation-2061afa3", "css-generation-c65689df"] {
+    for directory in [
+        "css-generation-2061afa3",
+        "css-generation-c65689df",
+        "css-generation-4aef2233",
+    ] {
         let archive = root.join(directory);
         verify_compatibility_assets(&archive, css, js)?;
         let manifest: serde_json::Value = serde_json::from_slice(
