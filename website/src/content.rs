@@ -313,10 +313,10 @@ pub struct Article {
 const ARTICLE_LIST: &[Article] = &[
     Article {
         slug: "two-hexhavens",
-        title: "I Simulated 25,510 Games to Get Back Into Magic",
+        title: "How I Used Codex to Get Back Into Magic",
         title_alias: None,
         date: ArticleDate::new(2026, 11, 28),
-        summary: "Two Hexhavens got me back into Magic. I tested a Standard deck in Forge, played it in Arena, and built Cardboard in Rust.",
+        summary: "I used Codex to test a Magic deck across 25,510 Forge games, build two Commander decks, and turn my hobby into a Rust website.",
         indexed: true,
         category: Category::Essays,
         tags: &[Tag::Ai, Tag::Rust, Tag::Blender, Tag::Mcp],

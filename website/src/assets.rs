@@ -341,7 +341,16 @@ pub(crate) async fn asset_handler(Path(path): Path<String>) -> Response {
         match strip_asset_hash(&path) {
             Some(stripped) => lookup_asset(&stripped)
                 .filter(|file| asset_url_for_file(&stripped, file) == format!("/assets/{path}"))
-                .or_else(|| lookup_compat_asset(&path)),
+                .or_else(|| lookup_compat_asset(&path))
+                .or_else(|| {
+                    // A previously shared preview can still reference the archived image.
+                    if !path.starts_with("og/") {
+                        return None;
+                    }
+                    let file = Assets::get(&path)?;
+                    (asset_url_for_file(&stripped, &file) == format!("/assets/{path}"))
+                        .then_some(file)
+                }),
             None => lookup_asset(&path),
         }
     };
